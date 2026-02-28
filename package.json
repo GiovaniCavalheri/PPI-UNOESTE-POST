@@ -1,0 +1,22 @@
+{
+  "name": "rep-post-ppi",
+  "version": "1.0.0",
+  "description": "Exercicio 02 de PPI, Rota POST E GET usando express",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1", 
+    "dev": "node --watch index.js"
+  },
+  "keywords": [
+    "HTTP",
+    "POST",
+    "GET",
+    "EXPRESS"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
