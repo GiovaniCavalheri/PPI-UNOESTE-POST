@@ -1,126 +1,209 @@
-import express, { response } from 'express';
+import express from "express";
 
-const server = express(); 
-const PORT = 3000; 
+const server = express();
+const PORT = 3000;
 
 server.use(express.urlencoded({ extended: true }));
-app.use(express.static("/publico"));
+server.use(express.static("publico"));
 
-
-// ==> rota inicial 
-
+// ROTA GET
 server.get("/", (req, res) => {
-    const html = `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Planejamento de Carreira Dev</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
+  const html = `
+  <!DOCTYPE html>
+  <html lang="pt-BR">
+  <head>
+      <meta charset="UTF-8">
+      <title>Planejamento de Carreira Dev</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<body>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
 
-    <main>
-        <section>
-            <h1>Planejamento de Carreira Dev</h1>
-            <p>Preencha as informações abaixo para gerar seu roadmap personalizado.</p>
+  <body class="bg-light">
 
-            <form id="Form">
+  <div class="container py-5">
+      <div class="row justify-content-center">
+          <div class="col-md-8">
 
-                <div>
-                    <h2>Dados Básicos</h2>
+              <div class="card shadow-sm">
+                  <div class="card-body">
 
-                    <label for="nome">Nome</label>
-                    <input type="text" id="nome" name="nome" required>
+                      <h1 class="mb-4 text-center">Planejamento de Carreira Dev</h1>
 
-                    <label for="nivel">Nível Atual</label>
-                    <select id="nivel" name="nivel" required>
-                        <option value="">Selecione</option>
-                        <option value="iniciante">Iniciante</option>
-                        <option value="intermediario">Intermediário</option>
-                        <option value="avancado">Avançado</option>
-                    </select>
-                </div>
-                <div>
-                    <h2>Stack Atual</h2>
+                      <form method="POST" action="/submit">
 
-                    <label><input type="checkbox" name="stack" value="html"> HTML</label>
-                    <label><input type="checkbox" name="stack" value="css"> CSS</label>
-                    <label><input type="checkbox" name="stack" value="javascript"> JavaScript</label>
-                    <label><input type="checkbox" name="stack" value="typescript"> TypeScript</label>
-                    <label><input type="checkbox" name="stack" value="react"> React</label>
-                    <label><input type="checkbox" name="stack" value="node"> Node.js</label>
-                    <label><input type="checkbox" name="stack" value="csharp"> C#</label>
-                </div>
+                          <h5 class="mt-3">Dados Básicos</h5>
 
-                <!-- Objetivo -->
-                <div>
-                    <h2>Objetivo Profissional</h2>
+                          <div class="mb-3">
+                              <label class="form-label">Nome</label>
+                              <input type="text" name="nome" class="form-control" required>
+                          </div>
 
-                    <label for="objetivo">Qual seu objetivo?</label>
-                    <select id="objetivo" name="objetivo" required>
-                        <option value="">Selecione</option>
-                        <option value="frontend">Aprofundar em Frontend</option>
-                        <option value="backend">Migrar para Backend</option>
-                        <option value="fullstack">Virar Fullstack</option>
-                        <option value="mobile">Desenvolvimento Mobile</option>
-                        <option value="arquitetura">Arquitetura de Software</option>
-                    </select>
-                </div>
+                          <div class="mb-3">
+                              <label class="form-label">Nível Atual</label>
+                              <select name="nivel" class="form-select" required>
+                                  <option value="">Selecione</option>
+                                  <option value="iniciante">Iniciante</option>
+                                  <option value="intermediario">Intermediário</option>
+                                  <option value="avancado">Avançado</option>
+                              </select>
+                          </div>
 
-                <div>
-                    <h2>Disponibilidade</h2>
+                          <h5 class="mt-4">Stack Atual</h5>
 
-                    <label for="horas">Horas de estudo por semana</label>
-                    <input type="number" id="horas" name="horas" min="1" max="60" required>
+                          <div class="mb-3">
+                              <div class="form-check">
+                                  <input class="form-check-input" type="checkbox" name="stack[]" value="HTML">
+                                  <label class="form-check-label">HTML</label>
+                              </div>
 
-                    <label for="prazo">Prazo estimado (meses)</label>
-                    <input type="number" id="prazo" name="prazo" min="1" max="60">
-                </div>
+                              <div class="form-check">
+                                  <input class="form-check-input" type="checkbox" name="stack[]" value="CSS">
+                                  <label class="form-check-label">CSS</label>
+                              </div>
 
-                <div>
-                    <h2>Preferência de Mercado</h2>
+                              <div class="form-check">
+                                  <input class="form-check-input" type="checkbox" name="stack[]" value="JavaScript">
+                                  <label class="form-check-label">JavaScript</label>
+                              </div>
 
-                    <label><input type="radio" name="mercado" value="clt" required> CLT</label>
-                    <label><input type="radio" name="mercado" value="freelancer"> Freelancer</label>
-                    <label><input type="radio" name="mercado" value="exterior"> Trabalhar para Exterior</label>
-                    <label><input type="radio" name="mercado" value="empreender"> Empreender</label>
-                </div>
+                              <div class="form-check">
+                                  <input class="form-check-input" type="checkbox" name="stack[]" value="Node.js">
+                                  <label class="form-check-label">Node.js</label>
+                              </div>
+                          </div>
 
-                <!-- Botão -->
-                <div>
-                    <button type="submit">Gerar Roadmap</button>
-                </div>
+                          <h5 class="mt-4">Objetivo</h5>
 
-            </form>
-        </section>
-    </main>
+                          <div class="mb-3">
+                              <select name="objetivo" class="form-select" required>
+                                  <option value="">Selecione</option>
+                                  <option value="frontend">Frontend</option>
+                                  <option value="backend">Backend</option>
+                                  <option value="fullstack">Fullstack</option>
+                              </select>
+                          </div>
 
-</body>
-</html>
+                          <h5 class="mt-4">Disponibilidade</h5>
+
+                          <div class="mb-3">
+                              <input type="number" name="horas" class="form-control" placeholder="Horas por semana" required>
+                          </div>
+
+                          <h5 class="mt-4">Mercado</h5>
+
+                          <div class="mb-3">
+                              <div class="form-check">
+                                  <input class="form-check-input" type="radio" name="mercado" value="CLT" required>
+                                  <label class="form-check-label">CLT</label>
+                              </div>
+
+                              <div class="form-check">
+                                  <input class="form-check-input" type="radio" name="mercado" value="Freelancer">
+                                  <label class="form-check-label">Freelancer</label>
+                              </div>
+
+                              <div class="form-check">
+                                  <input class="form-check-input" type="radio" name="mercado" value="Exterior">
+                                  <label class="form-check-label">Exterior</label>
+                              </div>
+                          </div>
+
+                          <div class="d-grid">
+                              <button type="submit" class="btn btn-primary">
+                                  Gerar Roadmap
+                              </button>
+                          </div>
+
+                      </form>
+                  </div>
+              </div>
+
+          </div>
+      </div>
+  </div>
+
+  </body>
+  </html>
   `;
-  response.send(html);
-}); 
 
-// ==> req POST
+  res.send(html);
+});
+
+// rota post
 server.post("/submit", (req, res) => {
+  const { nome, nivel, objetivo, horas, mercado } = req.body;
+  console.log(req.body);
 
-})
+  const stackBruto = req.body["stack"];
 
+  let stackArray = [];
+  if (!stackBruto) {
+    stackArray = [];
+  } else if (Array.isArray(stackBruto)) {
+    stackArray = stackBruto;
+  } else {
+    stackArray = [stackBruto];
+  }
 
+  console.log("stackArray:", stackArray);
 
+  const stacks = stackArray.join(", ");
+  console.log("stacks:", stacks);
 
+  const resultado = `
+  <!DOCTYPE html>
+  <html lang="pt-BR">
+  <head>
+      <meta charset="UTF-8">
+      <title>Resultado</title>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
 
+  <body class="bg-light">
 
+  <div class="container py-5">
+      <div class="row justify-content-center">
+          <div class="col-md-8">
 
+              <div class="card shadow-sm">
+                  <div class="card-body">
 
+                      <h2 class="mb-4">Roadmap Gerado</h2>
 
+                      <p><strong>Nome:</strong> ${nome}</p>
+                      <p><strong>Nível:</strong> ${nivel}</p>
+                      <p><strong>Stack:</strong> ${stacks}</p>
+                      <p><strong>Objetivo:</strong> ${objetivo}</p>
+                      <p><strong>Horas semanais:</strong> ${horas}</p>
+                      <p><strong>Mercado:</strong> ${mercado}</p>
 
+                      <hr>
 
+                      <h5>Próximos Passos:</h5>
+                      <ul>
+                          <li>Fortalecer fundamentos</li>
+                          <li>Criar projetos práticos</li>
+                          <li>Publicar no GitHub</li>
+                          <li>Montar portfólio</li>
+                      </ul>
 
+                      <a href="/" class="btn btn-secondary mt-3">Voltar</a>
 
+                  </div>
+              </div>
 
+          </div>
+      </div>
+  </div>
+
+  </body>
+  </html>
+  `;
+
+  res.send(resultado);
+});
 
 server.listen(PORT, () => {
-  console.log(`Servidor express rodando na Porta: http://localhost:${PORT}/`);
+  console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
